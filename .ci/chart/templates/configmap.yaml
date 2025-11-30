@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: "backend-{{ .Values.name }}-config"
+  namespace: backend
+data:
+  environment-config.yaml: |
+    env: dev
+    host: "0.0.0.0"
+    port: 50051
+    external: 127.0.0.1:50051
+  resource-config.yaml: |
+    env: dev
+
+    grpc:
+      server:
+        host: "0.0.0.0"
+        port: 50052
+
+    binance:
+      api_base_url: https://fapi.binance.com
+      ws_base_url: wss://fstream.binance.com
+      order_base_url: 127.0.0.1:50051
+      proxy:
+        external: 127.0.0.1:50052
+
+    bybit:
+      api_base_url:
+      ws_base_url: wss://stream.bybit.com
+      order_base_url: 127.0.0.1:50051
+      proxy:
+        external: 127.0.0.1:50052
+
+    bitmex:
+      api_base_url:
+      ws_base_url: wss://stream.bybit.com
+      order_base_url: 127.0.0.1:50051
+      proxy:
+        external: 127.0.0.1:50052
+    
+
+

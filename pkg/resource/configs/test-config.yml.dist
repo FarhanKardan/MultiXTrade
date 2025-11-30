@@ -1,0 +1,20 @@
+env: dev
+
+grpc:
+  server:
+    host: "0.0.0.0"
+    port: 50052
+
+binance:
+  api_base_url: https://fapi.binance.com
+  ws_base_url: wss://fstream.binance.com
+  order_base_url: feature-services-v2-backend.backend.svc.cluster.local:50051
+  proxy:
+    external: 127.0.0.1:50052
+
+bybit:
+  api_base_url:
+  ws_base_url: wss://stream.bybit.com
+  order_base_url: feature-services-v2-backend.backend.svc.cluster.local:50051
+  proxy:
+    external: 127.0.0.1:50052

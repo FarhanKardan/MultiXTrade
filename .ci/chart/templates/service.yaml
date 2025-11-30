@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.name }}-backend
+  namespace: backend
+  labels:
+    app: {{ .Values.name }}-backend
+spec:
+  type: {{ .Values.service.type }}
+  selector:
+    app: {{ .Values.name }}-backend
+  ports:
+    - name: envoy
+      protocol: TCP
+      port: 5000
+      targetPort: 5000
+    - name: environment
+      protocol: TCP
+      port: 50051
+      targetPort: 50051
+    - name: resource
+      protocol: TCP
+      port: 50052
+      targetPort: 50052

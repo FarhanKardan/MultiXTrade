@@ -1,0 +1,18 @@
+variables:
+  DOMAIN_PREFIX: "envoy"
+  NAMESPACE: "backend"
+
+stages:
+  - quality
+  - test
+  - build
+  - deploy
+  - destroy
+
+include:
+  - local: .ci/jobs/.gitlab-ci-quality.yml
+  - local: .ci/jobs/.gitlab-ci-test.yml
+  - local: .ci/jobs/.gitlab-ci-feat.yml
+  - local: .ci/jobs/.gitlab-ci-staging.yml
+  - local: .ci/jobs/.gitlab-ci-production.yml
+  - local: .ci/jobs/.gitlab-ci-build.yml

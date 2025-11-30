@@ -1,0 +1,17 @@
+name: "sample"
+replicaCount: 1
+
+ingressController: nginx
+
+service:
+  type: ClusterIP
+
+domainName: "{{ .Values.name }}-backend.aping.dev"
+
+image:
+  repository: "tradingclub.{{ .Values.name }}-backend"
+  pullPolicy: Always
+  tag: latest
+
+resources: {}
+tolerations: {}

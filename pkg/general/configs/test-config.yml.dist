@@ -1,0 +1,10 @@
+# This can be [dev|debug|prod]
+env: dev 
+
+# This can be for mysql database for example
+database:
+  host: 0.0.0.0
+  port: 3306
+  user: root
+  pass: pass
+  name: name

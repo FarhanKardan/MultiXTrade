@@ -1,0 +1,12 @@
+apiVersion: v2
+appVersion: 0.0.1
+name: aping-backend
+version: 0.0.1
+description: A helm chart for aping backend project
+home: https://git.aping.dev/back-end
+maintainers:
+- name: Alireza Josheghani
+  url: https://github.com/MrJoshLab
+sources:
+- https://git.aping.dev/back-end
+type: application

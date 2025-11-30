@@ -1,0 +1,7 @@
+test:
+  image: golang:1.16
+  stage: test
+  allow_failure: false
+  script:
+    - make test
+  needs: ["quality"]

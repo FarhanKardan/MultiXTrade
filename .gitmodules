@@ -1,0 +1,4 @@
+[submodule "protofiles"]
+	path = protofiles
+	url = https://git.aping.dev/tradingclub/protofiles.git
+	branch = develop

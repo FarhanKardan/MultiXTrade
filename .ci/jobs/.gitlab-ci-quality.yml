@@ -1,0 +1,28 @@
+quality:
+  image: golangci/golangci-lint:v1.41.1
+  stage: quality
+  allow_failure: false
+  script:
+    - golangci-lint run -v
+      --no-config
+      --print-linter-name 
+      --skip-files ".*.gen.go" 
+      --skip-files ".*_test.go" 
+      --sort-results --disable-all 
+      --enable=structcheck 
+      --enable=deadcode 
+      --enable=gocyclo 
+      --enable=ineffassign 
+      --enable=revive 
+      --enable=goimports 
+      --enable=errcheck 
+      --enable=varcheck 
+      --enable=goconst 
+      --enable=megacheck 
+      --enable=misspell 
+      --enable=unused 
+      --enable=typecheck 
+      --enable=staticcheck 
+      --enable=govet 
+      --enable=gosimple 
+      --deadline 10m ./...
